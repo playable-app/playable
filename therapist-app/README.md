@@ -29,10 +29,16 @@ python3 -m http.server 8765 --bind 127.0.0.1   # then open http://localhost:8765
 (2026-12-13: on Ido's Mac macOS held this server at a firewall prompt; it was tested by running the
 server on the Pi and tunnelling: `ssh -L 8765:127.0.0.1:8765 drorb@playable-c0e1.local 'cd ~/playable-dev/therapist-app && python3 -m http.server 8765 --bind 127.0.0.1'`.)
 
-## Put it online (not done yet)
+## Online: GitHub Pages (free, updates itself)
 
-Any static host with HTTPS: GitHub Pages, Cloudflare Pages, Netlify. Upload this folder as is.
-After that, in Supabase → Authentication → URL Configuration, set the Site URL to the app's address.
+`.github/workflows/therapist-app.yml` publishes this folder on every push to `main` that
+changes it. Address: **https://playable-app.github.io/playable/**
+
+One-time setup:
+1. An owner of the playable-app organization: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Supabase → Authentication → URL Configuration: Site URL = the address above (also add it
+   under Redirect URLs).
+3. Run the workflow once (Actions → "Therapist app (GitHub Pages)" → Run workflow) or push to `main`.
 
 ## Before real use
 

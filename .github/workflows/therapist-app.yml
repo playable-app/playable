@@ -1,0 +1,35 @@
+# Publishes the therapist app (therapist-app/, static, no build) to GitHub Pages
+# on every push to main that changes it. One-time setup by the repo owner:
+# Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+# Address: https://playable-app.github.io/playable/
+name: Therapist app (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["therapist-app/**", ".github/workflows/therapist-app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: therapist-app
+      - id: deployment
+        uses: actions/deploy-pages@v4
