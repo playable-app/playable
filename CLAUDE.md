@@ -29,7 +29,7 @@ to build or fix, and you will implement it, test it, and iterate.
 ## First Session Checklist
 1. SSH into the RPi: `ssh drorb@192.168.0.145`
 2. Clone if not present:
-   `git clone https://github.com/Dror-bszi/playable-pyremote.git ~/playable`
+   `git clone https://github.com/playable-app/playable.git ~/playable`
 3. Run the installer (handles everything):
    `cd ~/playable && ./install.sh`
 4. Reboot: `sudo reboot`
@@ -38,7 +38,10 @@ to build or fix, and you will implement it, test it, and iterate.
 7. Pair DualSense if not yet done — see Bluetooth Setup section below
 
 ## Repository
-- **GitHub:** https://github.com/Dror-bszi/playable-pyremote
+- **GitHub:** https://github.com/playable-app/playable (organization `playable-app`, since 2026-12-13;
+  before: `Dror-bszi/playable-pyremote`, to be archived). Old `main` of this repo kept as `archive/2025-main`.
+- **Therapist app (online):** https://playable-app.github.io/playable/ – `therapist-app/`, published by
+  `.github/workflows/therapist-app.yml` on every push to `main`. Cloud: Supabase (`supabase/`).
 - **Branch:** main
 - **Local on RPi:** ~/playable
 

@@ -114,7 +114,7 @@ dependencies, the C++ build, hostname & mDNS, Bluetooth/udev rules, WiFi
 power-save, captive-portal DNS, and the systemd unit:
 
 ```bash
-git clone https://github.com/Dror-bszi/playable-pyremote.git ~/playable
+git clone https://github.com/playable-app/playable.git ~/playable
 cd ~/playable
 ./install.sh
 sudo reboot
